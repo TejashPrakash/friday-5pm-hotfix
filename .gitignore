@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+out/
+output/
+entry.txt
+kit.tar.gz
+*.json.tmp
+.DS_Store
