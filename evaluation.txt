@@ -1,0 +1,92 @@
+Evaluation against the RULES judge criteria
+Competition: u-cukimbekk-friday-5-pm-hotfix-the-sharpest-one-line-c23aa1b1
+Gate (RULES): /output/entry.txt must be UTF-8 text, 1-100 characters, not only
+white space. All 48 candidates in candidates.txt are single lines of 40-73
+characters, so all 48 pass the gate on length; the gate did not decide this.
+
+Judge criteria, in the RULES order (first differing criterion decides):
+1. Clearly a one-line git commit for a Friday 5 PM production hotfix, not a
+   slogan, headline or note about something else.
+2. Sharpness: fewest hard words; a tired engineer at 5 PM on Friday knows
+   what broke and that it is fixed.
+3. Plausibility in a real shared history; follows commit-subject conventions.
+4. Wit from the situation itself (late hour, panic, broken deploy), not a
+   pun bolted on. Wordplay for its own sake does not count.
+5. Restraint: no filler, ticket noise, explaining, or exclamation marks.
+Parent-session lesson applied: the previous entry scored 0.371 with generic
+cache-flush ops-speak. So generic mechanism words with no user consequence
+were demoted even when plausible, and concrete system + concrete consequence
++ Friday-5pm timing were required of the winner.
+
+Elimination by family
+- Headline/slogan forms lose criterion 1: #6 (colon headline), #41 (", weekend
+  starts now"), #46 (comma headline), #48 ("then go home" is a personal joke
+  bolted on, and loses criterion 3 plausibility in a shared log).
+- Generic ops-speak loses criterion 2: #32 fix(cache) flush ... names a
+  mechanism, no customer consequence - the previous entry's weakness. #21/#30
+  hide behind a generic (api) scope; #27 drops the 5pm time entirely.
+- Vague outage lines lose criterion 2 specificity despite being short:
+  #45 (40 chars) and #19 say checkout broke/took it down but not how. A short
+  line still has to say what broke, not only that something did.
+- Clock-only lines (#10 4:58pm, #35 4:57pm) have situational wit but #35 never
+  says what broke, and #10 is 71 chars with no literal Friday/5pm anchor, so
+  both lose criterion 1/2 to an explicit Friday 5pm line.
+- Finance-action lines (#4 reverse charges, #7 refund, #38) describe a
+  payments operation, not a code change a commit subject plausibly names;
+  they lose criterion 3 to reverting the deploy in code.
+- Auth/lockout family (#11-17, #39) is the strongest non-money family:
+  concrete users locked out, plausible fixes. It loses on consequence:
+  locked-out users can retry/recover; customers charged twice is the Friday
+  failure nobody can wave away, and "charged twice" states the fault exactly.
+- Duplicate-order/webhook lines (#25, #26) are concrete and plausible but
+  "duplicate orders" is one step removed from the customer harm; #1 states
+  the harm (customers double-charged) directly. #26 also needs the reader to
+  know webhook-retry semantics (jargon cost at criterion 2).
+
+Top contenders (chars verified from candidates.txt; decision is
+lexicographic by criterion order, not a points sum)
+#1  65 fix(checkout): revert Friday 5pm deploy double-charging customers
+    C1 explicit Friday 5pm hotfix. C2 scope names the system, revert names
+    the fix, "double-charging customers" names the exact fault and who pays.
+    65 chars is inside the 72-char subject guideline. C3 conventional
+    fix(scope): imperative subject. C4 wit is the unspoken Friday protocol:
+    the same-hour deploy is reverted before the weekend, no pun. C5 no
+    filler, no exclamation. Weakness noted: "deploy double-charging" is
+    compressed participle shorthand, not a full clause.
+#2  63 revert: Friday 5pm checkout deploy that charged customers twice
+    Runner-up. Clearest grammar (relative clause, past-tense harm) and 2
+    chars shorter, but no conventional scope to scan in a log, and "that"
+    is filler #1 avoids by packing the fault into "double-charging". Under
+    the RULES order, #1's scanability (its own criterion-2/3 edge) beats
+    #2's grammar edge, which only arrives at criterion 3.
+#47 69 fix(checkout): revert Friday 5 PM deploy that charged customers twice
+    Grammar-safe variant of #1. Loses at criterion 2: +4 chars and two extra
+    words ("that", "twice" spelled out) for no added information. Kept as
+    the fallback if compressed shorthand were judged unclear.
+#3  58 fix(checkout): undo the Friday 5pm deploy's double charges
+    Shorter, but "undo charges" reads as a data/finance fix, not the code
+    change a commit ships; loses criterion 3 to reverting the deploy.
+#5  60 fix(checkout): stop Friday's 5pm deploy charging cards twice
+    Urgent present tense, but "stop charging" does not say the deploy is
+    reverted - it could mean a runtime halt - so the fix is less precise
+    than #1 at criterion 2, and less recognisably the Friday-5pm protocol.
+#9  61 fix(payments): undo double charges from the Friday 5pm deploy
+    Same criterion-3 problem as #3; (payments) is also vaguer than the
+    (checkout) system a tired engineer scans for.
+#33 60 fix(checkout): turn off Friday 5pm flag charging cards twice
+    A flag-disabling hotfix is plausible, but a flag does not charge cards;
+    the deploy-as-cause in #1 is the precise mechanism.
+#13 68 revert: Friday 5pm auth deploy that locked customers out of checkout
+    Best lockout line: explicit, grammatical, plausible. Ranked below the
+    double-charge lines only on consequence severity at criterion 2.
+
+Decision
+Winner (candidate #1):
+fix(checkout): revert Friday 5pm deploy double-charging customers
+65 characters. It is the only candidate that simultaneously has a concrete
+system in a conventional scope (checkout), a concrete customer consequence
+(double-charging customers), an explicit Friday 5pm cause, a precise code
+fix a staff engineer recognises (revert the deploy), and zero filler,
+jargon-for-its-own-sake or bolted-on jokes.
+Runner-up (candidate #2):
+revert: Friday 5pm checkout deploy that charged customers twice

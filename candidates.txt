@@ -1,0 +1,48 @@
+fix(checkout): revert Friday 5pm deploy double-charging customers
+revert: Friday 5pm checkout deploy that charged customers twice
+fix(checkout): undo the Friday 5pm deploy's double charges
+fix(payments): reverse Friday 5pm double charges before the weekend
+fix(checkout): stop Friday's 5pm deploy charging cards twice
+revert Friday 5pm deploy: checkout charged customers twice
+fix(checkout): refund the duplicate charges from Friday's 5pm deploy
+fix(checkout): halt the 5pm Friday deploy still charging cards twice
+fix(payments): undo double charges from the Friday 5pm deploy
+fix(checkout): revert 4:58pm deploy before more cards are charged twice
+fix(auth): revert Friday 5pm deploy locking out logged-in users
+fix(login): let locked-out Friday users sign in before the weekend
+revert: Friday 5pm auth deploy that locked customers out of checkout
+fix(auth): stop Friday 5pm sessions expiring every five minutes
+fix(auth): undo Friday 5pm deploy expiring password-reset links instantly
+fix(sessions): revert Friday 5pm change logging everyone out at 5:01
+fix(auth): restore login for customers locked out by Friday's deploy
+fix(checkout): revert Friday 5pm deploy returning 500 at payment
+revert: Friday 5pm deploy that took checkout down
+fix(search): revert Friday 5pm deploy returning 500s all afternoon
+fix(api): revert Friday 5pm deploy breaking checkout payment
+fix(auth): revert Friday 5pm deploy expiring reset codes before arrival
+fix(notifications): stop Friday 5pm SMS codes expiring before delivery
+fix(email): revert Friday 5pm deploy sending empty password resets
+fix(orders): revert Friday 5pm deploy creating duplicate orders
+fix(webhooks): stop Friday 5pm retries duplicating paid orders
+fix(checkout): revert Friday deploy duplicating orders and charges
+revert Friday 5pm migration locking the orders table
+fix(db): revert Friday 5pm migration that locked checkout writes
+fix(api): revert Friday 5pm deploy timing out every payment request
+fix(pricing): revert Friday 5pm deploy showing yesterday's prices
+fix(cache): flush stale Friday prices from the production cache
+fix(checkout): turn off Friday 5pm flag charging cards twice
+revert Friday 5pm flag change that broke checkout payments
+fix(checkout): revert the 4:57pm Friday deploy before the weekend
+fix(login): restore access before Friday's on-call handover at 5pm
+fix(checkout): undo Friday 5pm double charges before support finds them
+fix(payments): reverse Friday's double charges before Monday's refunds
+fix(auth): unlock Friday 5pm lockouts before the weekend rush
+fix(checkout): revert Friday 5pm deploy before Monday sees these charges
+fix(api): revert Friday 5pm deploy breaking payments, weekend starts now
+fix(checkout): stop the Friday 5pm deploy charging loyal customers twice
+fix(search): revert Friday 5pm deploy showing empty results all weekend
+fix(upload): revert Friday 5pm deploy rejecting every customer file
+revert: Friday 5pm deploy broke checkout
+fix: Friday 5pm checkout outage, reverted deploy
+fix(checkout): revert Friday 5 PM deploy that charged customers twice
+fix(payments): undo the Friday 5 PM double charges, then go home
